@@ -1,40 +1,24 @@
-# 🎬 MovieRental
+# MovieRental
 
-**MovieRental** е Java базирано десктоп приложение за управление на филми и наемания. Проектът използва вградена H2 база данни и е разработен в средата Eclipse.
+A Java desktop app for running a small movie rental shop: movies, customers and rentals in one place.
 
-## 📦 Технологии
+[Документация на български](README.bg.md)
 
-- Java 17+
-- Eclipse IDE
-- H2 Database (вграден режим)
-- Maven или ръчно управление на зависимости
+## Features
 
-## 📁 Структура
+- Add and view movies and customers
+- Rent a movie to a customer
+- Search rentals by customer and movie
+- Return a movie, edit its return date or delete the rental
 
-movieRental/
-├── src/ # Изходен код (вероятно съдържа основните класове)
-├── bin/ # Компилирани .class файлове
-├── .settings/ # Eclipse настройки
-├── moviedb.mv.db # H2 база данни
-├── moviedb.trace.db # H2 лог файл
-├── .classpath, .project # Eclipse конфигурация
+## How it works
 
+The interface is built with Swing, with a separate form for each task. Data is stored in an embedded H2 database, so no database server is needed. The tables are created on first use, and rentals link to movies and customers through foreign keys. Queries use JDBC prepared statements.
 
-## 🚀 Стартиране
+**Built with:** Java 21, Swing, JDBC, H2
 
-1. Отвори проекта в **Eclipse** като *Existing Java Project*.
-2. Увери се, че имаш H2 библиотека в classpath.
-3. Стартирай главния клас от `src/` директорията.
-4. Приложението ще използва локалната база (`moviedb.mv.db`), разположена в root директорията.
+## Run it
 
-## 🧩 Функционалности
-
-- 📁 Управление на филми
-- 👤 Управление на клиенти
-- 🔄 Създаване и следене на наеми
-- 🗃️ Данните се съхраняват в H2 база локално
-
-## 👨‍💻 Автор
-
-**Александър Кузнецов**  
-Факултетен номер: 2301321059
+1. Import the folder in Eclipse as an existing Java project.
+2. Download the [H2 database](https://www.h2database.com) JAR and update its path in the project's build path.
+3. Run `MainMenu` from `src/movieRental`.
